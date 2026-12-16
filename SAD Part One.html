@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NIELIT A-Level - System Analysis & Testing</title>
+<style>
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f4ff;min-height:100vh;overflow-x:hidden;color:#333}
+.glass{background:#ffffff;border:1px solid #e0e6ff;-webkit-box-shadow:0 4px 12px rgba(0,137,123,0.08);box-shadow:0 4px 12px rgba(0,137,123,0.08);border-radius:16px}
+.navbar{position:sticky;top:0;z-index:100;background:#ffffff;-webkit-box-shadow:0 2px 8px rgba(0,137,123,0.1);box-shadow:0 2px 8px rgba(0,137,123,0.1);padding:12px 16px}
+.nav-container{max-width:1200px;margin:0 auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px}
+.nav-brand{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:8px}
+.nav-brand .icon{font-size:28px}
+.nav-brand h1{font-size:18px;font-weight:700;color:#00897b}
+.nav-links{display:-webkit-box;display:-webkit-flex;display:flex;gap:4px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.nav-link{padding:8px 12px;border-radius:10px;text-decoration:none;color:#555;font-weight:600;font-size:13px;cursor:pointer}
+.nav-link.active{color:#00897b;background:#e0f2f1}
+.hamburger{display:none;background:none;border:none;font-size:28px;cursor:pointer;color:#00897b;padding:4px}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;width:100%;background:#ffffff;z-index:99;padding:16px;-webkit-box-shadow:0 4px 16px rgba(0,0,0,0.1);box-shadow:0 4px 16px rgba(0,0,0,0.1);max-height:80vh;overflow-y:auto}
+.mobile-menu.active{display:block}
+.mobile-menu a{display:block;padding:14px;border-radius:10px;text-decoration:none;color:#424242;font-weight:600;font-size:15px;margin-bottom:6px;cursor:pointer}
+.main-content{max-width:1200px;margin:0 auto;padding:20px 16px;position:relative;z-index:1}
+.section-page{display:none}
+.section-page.active{display:block}
+.hero-card{padding:28px 20px;text-align:center;margin-bottom:24px;background:linear-gradient(135deg,#00897b 0%,#26a69a 100%);color:white;border-radius:16px}
+.hero-card h2{font-size:26px;font-weight:bold;margin-bottom:12px;line-height:1.3}
+.hero-card p{font-size:15px;opacity:0.95;margin-bottom:0}
+.home-grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.home-card{-webkit-box-flex:1;-webkit-flex:1 1 calc(50% - 12px);flex:1 1 calc(50% - 12px);padding:20px 12px;text-align:center;cursor:pointer;border-radius:14px;background:#ffffff;border:1px solid #b2ebf2}
+.home-card .card-icon{font-size:36px;margin-bottom:8px}
+.home-card .card-title{font-weight:bold;color:#212121;font-size:15px;margin-bottom:4px}
+.home-card .card-sub{font-size:12px;color:#757575}
+.about-card{padding:24px 20px}
+.about-card h3{font-size:20px;font-weight:bold;color:#00897b;margin-bottom:14px}
+.about-card p{color:#424242;line-height:1.7;margin-bottom:14px}
+.stats-grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:14px;margin-top:20px}
+.stat-card{-webkit-box-flex:1;-webkit-flex:1 1 100%;flex:1 1 100%;padding:18px;border-radius:14px;text-align:center}
+.stat-card .stat-icon{font-size:30px;margin-bottom:8px}
+.stat-card h4{font-weight:bold;color:#212121;margin-bottom:4px}
+.stat-card p{font-size:12px;color:#757575}
+.stat-teal{background:#e0f2f1}
+.stat-orange{background:#fff3e0}
+.stat-green{background:#e8f5e9}
+.quiz-page{padding:20px 16px}
+.quiz-title{font-size:22px;font-weight:bold;text-align:center;margin-bottom:20px;color:#00897b}
+.sections-grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:14px}
+.section-card{padding:18px;cursor:pointer;border-radius:14px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:14px;background:#ffffff;border:1px solid #b2ebf2}
+.section-icon{width:54px;height:54px;border-radius:14px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:24px;color:white;flex-shrink:0}
+.section-info{-webkit-box-flex:1;-webkit-flex:1;flex:1}
+.section-info h3{font-weight:bold;color:#212121;font-size:15px;margin-bottom:2px}
+.section-info p{font-size:12px;color:#757575}
+.section-btn{width:100%;padding:10px;border:none;border-radius:10px;color:white;font-weight:bold;font-size:14px;cursor:pointer;margin-top:10px}
+.btn-teal{background:#00897b}
+.btn-orange{background:#f57c00}
+.btn-green{background:#388e3c}
+.btn-purple{background:#7b1fa2}
+.quiz-container{display:none}
+.quiz-header{text-align:center;margin-bottom:18px}
+.quiz-badge{display:inline-block;padding:8px 18px;border-radius:20px;color:white;font-weight:bold;font-size:13px}
+.badge-teal{background:#00897b}
+.badge-orange{background:#f57c00}
+.badge-green{background:#388e3c}
+.badge-purple{background:#7b1fa2}
+.question-card{padding:18px;margin-bottom:14px;border-radius:14px;background:#ffffff;border:1px solid #b2ebf2}
+.q-number{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:12px;margin-bottom:12px}
+.q-num-badge{width:34px;height:34px;border-radius:50%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;color:white;font-weight:bold;font-size:14px;flex-shrink:0}
+.q-text{font-weight:600;color:#212121;font-size:14px;line-height:1.6}
+.options-grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:10px;margin-top:12px}
+.option-btn{padding:14px 16px;border-radius:12px;border:2px solid #b2ebf2;cursor:pointer;font-size:13px;color:#424242;background:#fafbff;text-align:left}
+.option-btn.selected{background:#00897b;color:white;border-color:#00897b}
+.option-btn.correct{background:#388e3c;color:white;border-color:#388e3c}
+.option-btn.wrong{background:#d32f2f;color:white;border-color:#d32f2f}
+.tf-grid{display:-webkit-box;display:-webkit-flex;display:flex;gap:12px;margin-top:12px}
+.tf-grid .tf-btn{-webkit-box-flex:1;-webkit-flex:1;flex:1}
+.tf-btn{padding:14px;border-radius:12px;border:2px solid;font-weight:bold;font-size:14px;cursor:pointer;text-align:center}
+.tf-true{background:#e8f5e9;border-color:#81c784;color:#2e7d32}
+.tf-false{background:#ffebee;border-color:#e57373;color:#c62828}
+.tf-btn.selected{background:#00897b;color:white;border-color:#00897b}
+.tf-btn.correct{background:#388e3c;color:white;border-color:#388e3c}
+.tf-btn.wrong{background:#d32f2f;color:white;border-color:#d32f2f}
+.fill-input{width:100%;padding:14px 16px;border:2px solid #b2ebf2;border-radius:12px;font-size:14px;outline:none;background:#fafbff;margin-top:12px;-webkit-appearance:none;appearance:none}
+.fill-input:focus{border-color:#00897b}
+.submit-btn{display:block;margin:24px auto;padding:16px 36px;border:none;border-radius:28px;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+.result-card{background:linear-gradient(135deg,#00897b,#26a69a);color:white;padding:24px;border-radius:18px;margin-top:18px}
+.result-card h3{font-size:20px;font-weight:bold;text-align:center;margin-bottom:18px}
+.result-stats{display:-webkit-box;display:-webkit-flex;display:flex;gap:10px;margin-bottom:18px}
+.result-stat{-webkit-box-flex:1;-webkit-flex:1;flex:1;background:rgba(255,255,255,0.2);padding:14px;border-radius:12px;text-align:center}
+.result-stat .stat-num{font-size:22px;font-weight:bold}
+.result-stat .stat-label{font-size:11px;opacity:0.9}
+.review-item{background:rgba(255,255,255,0.15);padding:14px;border-radius:12px;margin-bottom:10px}
+.review-q{font-weight:600;margin-bottom:8px;font-size:13px;line-height:1.5}
+.review-ans{font-size:12px;margin-bottom:4px}
+.review-correct{background:rgba(255,255,255,0.3);padding:4px 10px;border-radius:6px;display:inline-block}
+.status-badge{padding:4px 10px;border-radius:6px;font-size:10px;font-weight:bold;color:white}
+.status-correct{background:#388e3c}
+.status-wrong{background:#d32f2f}
+.status-unattempted{background:#757575}
+
+/* MATCHING - Android 5.1.1 Compatible Table Layout */
+.match-container{padding:10px;border-radius:14px;margin-bottom:18px;background:#ffffff;border:1px solid #b2ebf2;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.match-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.match-table th{padding:10px 6px;text-align:center;font-weight:bold;font-size:13px;border-bottom:2px solid #b2ebf2}
+.match-table th:first-child{color:#7b1fa2}
+.match-table th:last-child{color:#00897b}
+.match-table td{padding:6px;vertical-align:top;width:50%}
+.match-item{padding:10px 8px;border-radius:10px;border:2px solid #b2ebf2;cursor:pointer;font-size:12px;margin-bottom:6px;background:#fafbff;min-height:40px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;word-wrap:break-word;word-break:break-word;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.match-item.selected{background:#00897b;color:white;border-color:#00897b}
+.match-item.matched{background:#388e3c;color:white;border-color:#388e3c}
+.match-item.wrong-flash{background:#d32f2f;color:white}
+.scroll-btn{position:fixed;right:14px;z-index:99;width:48px;height:48px;border-radius:50%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;color:white;cursor:pointer;-webkit-box-shadow:0 4px 12px rgba(0,0,0,0.2);box-shadow:0 4px 12px rgba(0,0,0,0.2);border:none;font-size:20px}
+#scrollTopBtn{bottom:140px;background:#00897b}
+#scrollDownBtn{bottom:84px;background:#f57c00}
+#backBtn{bottom:28px;background:#388e3c}
+footer{background:#ffffff;padding:28px 16px;text-align:center;margin-top:28px;border-top:1px solid #b2ebf2}
+footer h3{font-size:20px;font-weight:bold;color:#00897b;margin-bottom:8px}
+footer p{color:#757575;margin-bottom:14px}
+.social-icons{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.social-icon{width:40px;height:40px;border-radius:50%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;color:white;font-size:18px;text-decoration:none}
+.footer-credit{font-size:12px;color:#9e9e9e}
+.random-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:10px;font-weight:bold;background:#e0f2f1;color:#00897b;margin-right:8px}
+.fill-options-container{margin-top:10px}
+.fill-option-btn{padding:12px 14px;border-radius:10px;border:2px solid #b2ebf2;cursor:pointer;font-size:13px;color:#424242;background:#fafbff;text-align:left;margin-bottom:8px;display:block;width:100%}
+.fill-option-btn.selected{background:#f57c00;color:white;border-color:#f57c00}
+@media(min-width:600px){
+.home-card{-webkit-box-flex:1;-webkit-flex:1 1 calc(20% - 12px);flex:1 1 calc(20% - 12px)}
+.stat-card{-webkit-box-flex:1;-webkit-flex:1 1 calc(33% - 14px);flex:1 1 calc(33% - 14px)}
+.sections-grid{-webkit-flex-direction:row;flex-direction:row;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.section-card{-webkit-box-flex:1;-webkit-flex:1 1 calc(50% - 14px);flex:1 1 calc(50% - 14px)}
+.hamburger{display:none!important}
+.mobile-menu{display:none!important}
+.nav-links{display:-webkit-box!important;display:-webkit-flex!important;display:flex!important}
+.match-item{font-size:13px;padding:12px 10px}
+}
+@media(min-width:900px){
+.section-card{-webkit-box-flex:1;-webkit-flex:1 1 calc(33.33% - 14px);flex:1 1 calc(33.33% - 14px)}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+<div class="nav-container">
+<div class="nav-brand">
+<span class="icon">📘</span>
+<h1>NIELIT A-Level</h1>
+</div>
+<div class="nav-links" id="navLinks">
+<a class="nav-link active" data-nav="home" onclick="showPage('home')">🏠 Home</a>
+<a class="nav-link" data-nav="mcq" onclick="showPage('mcq')">📝 MCQs</a>
+<a class="nav-link" data-nav="fill" onclick="showPage('fill')">✏️ Fill</a>
+<a class="nav-link" data-nav="tf" onclick="showPage('tf')">✅ T/F</a>
+<a class="nav-link" data-nav="match" onclick="showPage('match')">🔗 Match</a>
+<a class="nav-link" data-nav="random" onclick="showPage('random')">🎲 Random</a>
+<a class="nav-link" data-nav="about" onclick="showPage('about')">ℹ️ About</a>
+</div>
+<button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+</div>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu">
+<a onclick="showPage('home');toggleMobileMenu()">🏠 Home</a>
+<a onclick="showPage('mcq');toggleMobileMenu()">📝 MCQs</a>
+<a onclick="showPage('fill');toggleMobileMenu()">✏️ Fill in Blank</a>
+<a onclick="showPage('tf');toggleMobileMenu()">✅ True/False</a>
+<a onclick="showPage('match');toggleMobileMenu()">🔗 Matching</a>
+<a onclick="showPage('random');toggleMobileMenu()">🎲 Random Question</a>
+<a onclick="showPage('about');toggleMobileMenu()">ℹ️ About</a>
+</div>
+
+<button id="scrollTopBtn" class="scroll-btn" onclick="scrollToTop()">⬆</button>
+<button id="scrollDownBtn" class="scroll-btn" onclick="scrollToBottom()">⬇</button>
+<button id="backBtn" class="scroll-btn" onclick="goBack()">←</button>
+
+<div class="main-content">
+
+<div id="home-page" class="section-page active">
+<div class="hero-card">
+<h2>NIELIT A-Level<br>System Analysis, Design & Testing</h2>
+<p>Master SDLC, UML, Testing & More with Interactive Mock Tests</p>
+</div>
+<div class="home-grid">
+<div class="home-card" onclick="showPage('mcq')"><div class="card-icon">📝</div><div class="card-title">MCQs</div><div class="card-sub">11 Sections</div></div>
+<div class="home-card" onclick="showPage('fill')"><div class="card-icon">✏️</div><div class="card-title">Fill Blank</div><div class="card-sub">11 Sections</div></div>
+<div class="home-card" onclick="showPage('tf')"><div class="card-icon">✅</div><div class="card-title">True/False</div><div class="card-sub">11 Sections</div></div>
+<div class="home-card" onclick="showPage('match')"><div class="card-icon">🔗</div><div class="card-title">Matching</div><div class="card-sub">11 Sections</div></div>
+<div class="home-card" onclick="showPage('random')"><div class="card-icon">🎲</div><div class="card-title">Random</div><div class="card-sub">Mixed Test</div></div>
+</div>
+<div class="glass about-card">
+<h3>📖 About This Platform</h3>
+<p>This platform helps students master NIELIT A-Level System Analysis, Design & Testing concepts through interactive mock tests covering SDLC, DFD, ER Diagrams, UML, Testing Types, and more.</p>
+<div class="stats-grid">
+<div class="stat-card stat-teal"><div class="stat-icon">❓</div><h4>440+ Questions</h4><p>Comprehensive coverage</p></div>
+<div class="stat-card stat-orange"><div class="stat-icon">📊</div><h4>Instant Results</h4><p>Score & analysis</p></div>
+<div class="stat-card stat-green"><div class="stat-icon">📱</div><h4>Mobile Friendly</h4><p>Works on all devices!</p></div>
+</div>
+</div>
+</div>
+
+<div id="mcq-page" class="section-page"><div class="glass quiz-page"><h2 class="quiz-title">📝 MCQ Mock Tests</h2><div id="mcq-sections" class="sections-grid"></div><div id="mcq-quiz" class="quiz-container"></div></div></div>
+
+<div id="fill-page" class="section-page"><div class="glass quiz-page"><h2 class="quiz-title">✏️ Fill in the Blanks</h2><div id="fill-sections" class="sections-grid"></div><div id="fill-quiz" class="quiz-container"></div></div></div>
+
+<div id="tf-page" class="section-page"><div class="glass quiz-page"><h2 class="quiz-title">✅ True/False Questions</h2><div id="tf-sections" class="sections-grid"></div><div id="tf-quiz" class="quiz-container"></div></div></div>
+
+<div id="match-page" class="section-page"><div class="glass quiz-page"><h2 class="quiz-title">🔗 Matching Questions</h2><p style="text-align:center;color:#757575;margin-bottom:16px;font-size:14px">Click left term, then right definition. Matched pairs turn green!</p><div id="match-sections" class="sections-grid"></div><div id="match-quiz" class="quiz-container"></div></div></div>
+
+<div id="random-page" class="section-page"><div class="glass quiz-page"><h2 class="quiz-title">🎲 Random Mixed Test</h2><p style="text-align:center;color:#757575;margin-bottom:16px;font-size:14px">20 mixed questions from all categories!</p><div style="text-align:center;margin-bottom:16px"><button class="submit-btn btn-teal" onclick="startRandomTest()">▶️ Start Random Test</button></div><div id="random-quiz"></div></div></div>
+
+<div id="about-page" class="section-page"><div class="glass about-card">
+<h2 style="font-size:28px;font-weight:bold;text-align:center;color:#00897b;margin-bottom:24px">About</h2>
+<div style="text-align:center;margin-bottom:24px">
+<div style="width:100px;height:100px;margin:0 auto;border-radius:50%;background:#00897b;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;color:white;font-size:40px;font-weight:bold;margin-bottom:12px">📘</div>
+<h3 style="font-size:22px;font-weight:bold;color:#212121">NIELIT A-Level Prep</h3>
+<p style="color:#757575">System Analysis, Design & Testing</p>
+</div>
+<div style="max-width:700px;margin:0 auto">
+<p style="color:#424242;line-height:1.6;margin-bottom:12px">Welcome to the NIELIT A-Level preparation platform! This interactive website helps students master System Analysis, Design & Testing concepts through engaging mock tests.</p>
+<p style="color:#424242;line-height:1.6;margin-bottom:12px">The platform covers:</p>
+<ul style="color:#424242;line-height:1.7;padding-left:20px;margin-bottom:12px">
+<li>SDLC Models (Waterfall, Spiral, Agile)</li>
+<li>Data Flow Diagrams (DFD)</li>
+<li>Entity Relationship Diagrams (ERD)</li>
+<li>UML Diagrams</li>
+<li>Testing Types (Unit, Integration, System)</li>
+<li>CASE Tools & Software Metrics</li>
+</ul>
+<p style="color:#424242;line-height:1.6">Features: MCQs, Fill in Blanks, True/False, Matching, and Random tests!</p>
+</div>
+</div></div>
+
+</div>
+
+<footer>
+<h3>NIELIT A-Level Prep</h3>
+<p>System Analysis, Design & Testing © 2024</p>
+<div class="social-icons">
+<a class="social-icon" style="background:#1877f2" href="#">f</a>
+<a class="social-icon" style="background:#1da1f2" href="#">𝕏</a>
+<a class="social-icon" style="background:#e4405f" href="#">📷</a>
+<a class="social-icon" style="background:#0077b5" href="#">in</a>
+<a class="social-icon" style="background:#ff0000" href="#">▶</a>
+<a class="social-icon" style="background:#333" href="#">⌨</a>
+<a class="social-icon" style="background:#25d366" href="#">💬</a>
+</div>
+<p class="footer-credit">Made with ❤️ for NIELIT Students</p>
+</footer>
+
+<script>
+var questionBank={
+mcq:[
+[{q:"Which step of SDLC performs cost-benefit analysis?",o:["Coding","Testing","Design","Feasibility Study"],a:3},{q:"SDLC stands for:",o:["System Development Life Cycle","Structure Design Life Cycle","System Design Life Cycle","Software Development Life Cycle"],a:0},{q:"Which term best describes data collected earlier by different person for different purpose?",o:["Primary Data","Secondary Data","Experimental Data","Field Notes"],a:1},{q:"An ER diagram represents:",o:["Entities","Keys","Relationship","All of the above"],a:3},{q:"Which model is not suitable for accommodating any change?",o:["Build & Fix Model","Prototyping Model","RAD Model","Waterfall Model"],a:3},{q:"COCOMO stands for:",o:["Cost Constructive Model","Constructive Cost Model","Common Cost Model","None of the above"],a:1},{q:"The entity relationship set is represented in E-R diagram as:",o:["Double Diamonds","Undivided Rectangles","Dashed Lines","Diamond"],a:3},{q:"Who performs the Acceptance Testing?",o:["Software Developer","End Users","Testing Team","Systems Engineers"],a:1},{q:"Alpha testing is done at:",o:["Developer's End","User's End","Developer's & User's End","None of the mentioned"],a:0},{q:"The Data Flow Diagram is the basic component of ____ system.",o:["Conceptual","Logical","Physical","None"],a:1}],
+[{q:"Which of the following is not a tool for data collection?",o:["Interview","Questionnaires","Observation","Experiments"],a:3},{q:"____ is an important factor of Management Information System.",o:["System","Data","Process","All"],a:3},{q:"____ diagram is a tool used for:",o:["Data Designing","Data Modeling","Data Processing","All of the above"],a:1},{q:"COCOMO stands for:",o:["Cost Constructive Model","Constructive Cost Model","Common Cost Model","None of the above"],a:1},{q:"CASE stands for:",o:["Computer Aided Software Engineering","Software Aided Component Engineering","Software Engineering Cost Analysis","Computer Application & Software Engineering"],a:0},{q:"____ tests the high levels of system before testing its detailed components.",o:["Top-down Testing","Bottom-up Testing","Up-down Testing","None of the above"],a:0},{q:"Project Planning is done by:",o:["Gantt","State Visits","Spiral Model","COCOMO"],a:0},{q:"What are structured analysis tools?",o:["Data Flow Diagrams","Data Dictionary","Decision Trees","All of these"],a:3},{q:"The main ingredient of report documenting the ____ is cost-benefit analysis.",o:["System Analysis","Feasibility Study","System Analyst","System Design"],a:1},{q:"A context diagram:",o:["Describes the context of a system","Is a DFD which gives an overview of the system","Is a detailed description of a system","Is not used in drawing a detailed DFD"],a:1}],
+[{q:"A DFD is normally leveled as:",o:["It is a good idea in design","It is recommended by many experts","It is easy to do it","It is easier to read smaller DFDs than one large DFD"],a:3},{q:"Advantages of Structure Chart:",o:["Effective communication","Effective analysis","In/out flow of dependency in Modules","All the above"],a:3},{q:"A physical DFD:",o:["Has no means of showing material flow","Does not concern itself with material flow","Can show only stored material","Can show the flow of material"],a:3},{q:"After implementation, system maintenance could be done for:",o:["Minor changes in processing logic","Errors detected during processing","Revision of report formats","All of the above"],a:3},{q:"Activity diagram, use case diagram, collaboration diagram are types of:",o:["Non-behavioral diagrams","Non-structural diagrams","Structural diagrams","Behavioral diagrams"],a:3},{q:"Model where success depends on risk analysis phase is called:",o:["Risk-driven model","Phase-driven model","Risk-process model","Risk-safe model"],a:0},{q:"Prototyping is an example of:",o:["Phase patterns","Process patterns","Stage patterns","Bit patterns"],a:1},{q:"Team that establishes direction for aligning information services with corporate mission:",o:["Information Technology Architecture","Information Strategy Planning","Software Testing","Software Maintenance"],a:1},{q:"Expert Systems are used for:",o:["Capturing knowledge of a Problem Solver","Authentication","Online Payment Systems","Subscription to a Magazine"],a:0},{q:"Technique that divides business requirements into subsets for versions:",o:["Bottom-up Design","Recursion","Two-way Merging","Time Boxing"],a:3}],
+[{q:"First component of DFD:",o:["Process","Square","Flow","Entity"],a:0},{q:"Disadvantage of a Bar Chart:",o:["Uses only discrete data","Good communication tool","Summarizes large set of data","Clarifies trend better than table"],a:0},{q:"Evaluation of alternative solutions and specification of detailed solution:",o:["Systems Analysis","Systems Design","System Testing","Systems Integration"],a:1},{q:"E-Commerce means:",o:["Commerce based on Internet","Commerce of electronic goods","Commerce based on transactions using Computers connected by network","Commerce which depends on electronics"],a:2},{q:"Entity set without sufficient attributes to form Primary key is:",o:["Weak Entity Set","Strong Entity Set","Variant Set","Variable Set"],a:0},{q:"In multiple inheritance, minimum number of classes involved are:",o:["2","3","4","5"],a:1},{q:"In decision table, factors affecting decision or policy are:",o:["Action Stubs","Rules","Headers","Condition Stubs"],a:3},{q:"Example of an open system:",o:["A clock","A closed ecosystem","A computer network","A sealed container"],a:2},{q:"Main purpose of Requirement Gathering phase in SDLC:",o:["Design system architecture","Determine system feasibility","Collect and define user needs and requirements","Perform system testing"],a:2},{q:"During which stage is Feasibility Study conducted?",o:["System Implementation","Requirement Gathering","System Design","Testing"],a:1}],
+[{q:"NOT a primary activity in Structured Analysis:",o:["Creating Data Flow Diagrams","Identifying Process Specifications","Developing Pseudocode","Creating a Use-Case Diagram"],a:3},{q:"UML diagram primarily used to show interaction between objects:",o:["Class Diagram","Use Case Diagram","Sequence Diagram","Deployment Diagram"],a:2},{q:"Testing type to ensure each module functions correctly:",o:["Integration Testing","Unit Testing","System Testing","Acceptance Testing"],a:1},{q:"Maintenance in SDLC involves:",o:["Developing new features only","Fixing defects and enhancing system post-deployment","Writing new code","Testing the system"],a:1},{q:"Approach based on iterative and incremental delivery:",o:["Waterfall Model","Agile Methodology","V-Model","RAD Model"],a:1},{q:"Term for class's ability to inherit from parent class:",o:["Encapsulation","Abstraction","Polymorphism","Inheritance"],a:3},{q:"Disadvantage of Waterfall Model:",o:["Encourages user involvement","Difficult to go back once completed","Ideal for complex projects","Highly flexible"],a:1},{q:"A structure chart:",o:["Shows module inter-relationships hierarchically","Describes internal structure graphically","Is graphical representation of structured English","Depicts data structures"],a:0},{q:"DFD is normally leveled because:",o:["Good idea in design","Recommended by experts","Easy to do","Easier to read smaller DFDs"],a:3},{q:"In DFD external entities are represented by:",o:["Rectangle","Ellipse","Diamond shaped box","Circle"],a:0}],
+[{q:"An ER diagram represents:",o:["Entities","Keys","Relationship","All of the above"],a:3},{q:"A context diagram:",o:["Describes context","Is a DFD giving overview","Is detailed description","Not used in detailed DFD"],a:1},{q:"Components that make up any system known as System:",o:["Boundary","Environment","Description","None of the above"],a:2},{q:"____ includes review of existing procedures and information flow.",o:["Feasibility Study","System Modeling","System Design","System Analysis"],a:3},{q:"Data Dictionary consists of:",o:["All transactions entered","All words for spell-check","Data about files, contents and processes","Indexed sequential file with frequency"],a:2},{q:"Main objective of feasibility study is:",o:["Assess if possible to meet requirements","Assess if possible subject to constraints","Assist management in implementation","Remove bottlenecks"],a:1},{q:"UML is used to model behavior of objects with:",o:["Use cases","Class diagrams","Actors diagrams","State transition diagrams"],a:3},{q:"For determining most appropriate software model, roadmap established in:",o:["Software","System Analysis","Coding","Testing"],a:1},{q:"Diagram NOT an element of UML:",o:["Use Case Diagram","Activity Diagram","Entity-Relationship Diagram","Class Diagram"],a:2},{q:"Difference between black box and white box testing:",o:["Black box by dev team, white box by testing team","Black box focuses on internal logic","Black box without knowledge of internals, white box with knowledge","Black box automated, white box manual"],a:2}],
+[{q:"NOT represent a good quality of requirement:",o:["Specific","Measurable","Achievable","Ambiguous"],a:3},{q:"Problem threatening project success but not yet happened is:",o:["Bug","Error","Risk","Failure"],a:2},{q:"Implementation approach operating old and new systems concurrently:",o:["Direct","Phased","Pilot","Parallel"],a:3},{q:"Best defines positive testing:",o:["Testing to identify defects","Checking if system behaves correctly with valid inputs","Verifying response to unexpected inputs","Testing under high load"],a:1},{q:"Tool commonly used for creating process flowcharts:",o:["DSS Tool","BPM Tool","Project Management Tool","Network Diagram Tool"],a:1},{q:"Error by interchanging two digits in numeric field:",o:["Substitution Error","Typographical Errors","Transcription Error","Transposition Error"],a:3},{q:"In spiral model 'risk analysis' is performed:",o:["In first loop","In first and second loop","In every loop","Before using spiral model"],a:2},{q:"Primary goal of system analysis:",o:["Designing user interfaces","Identifying and understanding business requirements","Coding and programming","Testing and debugging"],a:1},{q:"Phase involving creating detailed specifications for how system will be built:",o:["System Analysis","System Design","Implementation","Maintenance"],a:1},{q:"Testing to ensure different components work together:",o:["Unit Testing","Integration Testing","Acceptance Testing","Regression Testing"],a:1}],
+[{q:"Functional requirements in SRS:",o:["Requirements related to performance","Requirements related to UI design","Requirements describing what system should do","Requirements specifying implementation"],a:2},{q:"Feasibility analysis in system development:",o:["Analysis of user requirements","Assessment if proposed system is worth developing","Design of system architecture","Implementation of features"],a:1},{q:"Primary purpose of DFD:",o:["Illustrate physical database structure","Model flow of data within system","Design user interface","Define relationships between tables"],a:1},{q:"Cardinality in ER Diagram represents:",o:["Uniqueness of entity","Number of instances associated with another entity","Data type of attribute","Primary key of entity"],a:1},{q:"Double oval in ER Diagram represents:",o:["Weak Entity","Strong Entity","Derived Attribute","Multivalued Attribute"],a:3},{q:"UML diagram for state transitions over time:",o:["Sequence Diagram","Collaboration Diagram","State Machine Diagram","Use Case Diagram"],a:2},{q:"Testing focused on recovery from crashes:",o:["Performance Testing","Stress Testing","Recovery Testing","Security Testing"],a:2},{q:"White Box techniques also classified as:",o:["Error Guessing Technique","Design Based Testing","Structural Testing","None of the above"],a:2},{q:"NOT a SDLC Phase:",o:["Requirements Gathering","Test Closure","Coding","Testing"],a:1},{q:"Meaning of Functional Cohesion:",o:["Operations part of single functional task in same procedure","Operations accessing same data in one class","Operations accessing data from outside module","None of the above"],a:0}],
+[{q:"If each higher level entity belongs to lower level, kind of generalization:",o:["Modal Generalization","Partial Generalization","Total Generalization","None"],a:2},{q:"Multiplicity for an association:",o:["Instances at target end associated with single source instance","Instances at target end associated with multiple source instances","Both A and B","None"],a:0},{q:"Testing beneficial to check coding standards followed:",o:["Dynamic Testing","Static Testing","Parameter Testing","Computation Testing"],a:1},{q:"Feature expressing similarities between entity sets:",o:["Specialization","Generalization","Uniquation","Inheritance"],a:1},{q:"Switch off below 18, on above 21. Equivalence values in same class:",o:["12, 16, 22","24, 27, 17","22, 23, 24","14, 15, 19"],a:2},{q:"Alpha testing is done at:",o:["Developer's End","User's End","Developer's & User's End","None"],a:0},{q:"Order of test levels performed:",o:["Unit, Integration, System, Acceptance","Unit, System, Integration, Acceptance","Unit, Integration, Acceptance, System","Depends on project"],a:0},{q:"____ is tabular method for describing logic of decisions:",o:["Decision Tables","Decision Tree","Decision Method","Decision Data"],a:0},{q:"Running system under live environment using live data:",o:["Beta Testing","Alpha Testing","Acceptance Testing","System Testing"],a:0},{q:"True statement regarding SDLC phases:",o:["SDLC is not iterative","Life cycle always sequentially ordered","Cannot complete activities in parallel","Life cycle may be circular process leading to new version"],a:3}],
+[{q:"UML stands for:",o:["Unified Modeling Language","Unified Modular Language","Unique Modeling Language","None"],a:0},{q:"Entities, attributes and relationship associated with:",o:["Logical Concepts of Data","Physical Concepts of Data","Persons of Organization","None"],a:0},{q:"Translating algorithm into programming language occurs at:",o:["Debugging","Coding","Testing","None"],a:1},{q:"Technique ensuring all combinations of conditions considered:",o:["HIPO Chart","Decision Table","Pseudo Code","DFD"],a:1},{q:"OOD diagram for behavioral model:",o:["State Chart","Class Diagram","Object Diagram","DFD"],a:0},{q:"Working model demonstrating how part of system works:",o:["Prototype","CASE Tool","Data Flow Diagram","Decision Tree"],a:0},{q:"Coding data to keep safe from unauthorized users:",o:["Locking","Hiding","Masking & Shading","Encryption"],a:3},{q:"Statutory information needed for:",o:["Day to day operations","Meet government requirements","Long range planning","Short range planning"],a:1},{q:"Decision support systems used for:",o:["Management decision making","Providing tactical information","Providing strategic information","Better operation"],a:0},{q:"Feasibility study carried out by:",o:["Managers","System analyst in consultation with managers","Users","Systems designers"],a:1}]
+],
+fill:[
+[{q:"The _______ contains all user requirements in informal form.",o:["SRS","DFD","ERD","UML"],a:0},{q:"The _______ of software is responsible for all interactions with user.",o:["User Interface","Database","Backend","API"],a:0},{q:"Unit testing is known as _______.",o:["Module Testing","Integration Testing","System Testing","Acceptance Testing"],a:0},{q:"Linearly independent path can be defined in terms of _______.",o:["Control Flow Graph","Data Flow Diagram","State Chart","Use Case"],a:0},{q:"Edge Testing is also known as _______.",o:["Branch Testing","Path Testing","Statement Testing","Condition Testing"],a:0},{q:"In good design, modules should have low _______.",o:["Coupling","Cohesion","Complexity","Size"],a:0},{q:"_______ is one of Empirical Estimation Techniques.",o:["Delphi Cost Estimation","COCOMO","Function Point","LOC"],a:0},{q:"Gantt chart is fundamentally a _______ chart.",o:["Bar","Line","Pie","Scatter"],a:0},{q:"Interviews and _______ may be used to elicit user requirements.",o:["Brainstorming","Surveys","Observations","Experiments"],a:0},{q:"If two modules share global data items, coupling is known as _______.",o:["Common Coupling","Content Coupling","Control Coupling","Data Coupling"],a:0}],
+[{q:"If two modules share their code, coupling is known as _______.",o:["Content Coupling","Common Coupling","Control Coupling","Data Coupling"],a:0},{q:"_______ is also known as endurance testing.",o:["Stress Testing","Load Testing","Volume Testing","Soak Testing"],a:0},{q:"_______ is one of Empirical Estimation Techniques.",o:["Delphi Cost Estimation","COCOMO","Function Point","LOC"],a:0},{q:"_______ is series of activities assisting organization in producing quality software.",o:["Software Quality Assurance","Software Testing","Software Maintenance","Software Design"],a:0},{q:"_______ is used to decompose task set recursively into small activities.",o:["Work Breakdown Structure","Gantt Chart","PERT Chart","Critical Path"],a:0},{q:"_______ can be classified as corrective, adaptive or perfective.",o:["Maintenance","Testing","Design","Analysis"],a:0},{q:"_______ translates magnetic ink on checks into direct computer input.",o:["MICR","OCR","Barcode","Scanner"],a:0},{q:"PERT and _______ are techniques for scheduling project activities.",o:["CPM","DBA","SRS","DFD"],a:0},{q:"_______ diagram in UML describes user and system interaction.",o:["Use Case","Class","Sequence","Activity"],a:0},{q:"Device to measure fingerprints or signature is called _______ device.",o:["Biometric","Optical","Magnetic","Electronic"],a:0}],
+[{q:"Using _______ approach, new system tested in one part before full implementation.",o:["Pilot","Parallel","Direct","Phased"],a:0},{q:"Final output of _______ phase is fully developed and tested software system.",o:["System Development","System Analysis","System Design","System Testing"],a:0},{q:"System Development process is also called as _______.",o:["System Development Life Cycle","Software Engineering","Project Management","Quality Assurance"],a:0},{q:"Collection of important terms, concepts during analysis done in _______.",o:["Data Dictionary","Data Flow Diagram","Entity Relationship Diagram","Use Case Diagram"],a:0},{q:"Dynamic aspects related to system shown with help of _______.",o:["Interaction Diagrams","Class Diagrams","Component Diagrams","Deployment Diagrams"],a:0},{q:"_______ is done in development phase by debuggers.",o:["Testing","Coding","Design","Analysis"],a:0},{q:"Locating or identifying bugs is known as _______.",o:["Debugging","Testing","Validation","Verification"],a:0},{q:"_______ is tested to ensure information flows properly into and out of system.",o:["Module Interface","Database","User Interface","Network"],a:0},{q:"_______ uses analysis and design techniques to solve business problems.",o:["Systems Analyst","Programmer","Tester","Manager"],a:0},{q:"_______ is time boxed and iterative approach.",o:["Agile","Waterfall","Spiral","V-Model"],a:0}],
+[{q:"_______ is technique for organizing and documenting data for database.",o:["Data Modelling","Data Mining","Data Warehousing","Data Analysis"],a:0},{q:"_______ is design strategy following object-oriented analysis.",o:["Object-Oriented Design","Structured Design","Modular Design","Procedural Design"],a:0},{q:"_______ is a white box testing technique.",o:["Basis Path Testing","Boundary Value Analysis","Equivalence Partitioning","Decision Table"],a:0},{q:"_______ depicts flow of data through system's processes.",o:["DFD","ERD","UML","Flowchart"],a:0},{q:"_______ is technique focusing on data and strategic planning.",o:["Information Engineering","Software Engineering","Systems Engineering","Database Engineering"],a:0},{q:"Primary objective of _______ is to derive tests uncovering errors.",o:["Test Case Design","Test Execution","Test Planning","Test Reporting"],a:0},{q:"_______ is example of collaborative requirements gathering approach.",o:["Meeting","Interview","Survey","Observation"],a:0},{q:"_______ present files of data to be used and maintained by system.",o:["Data Stores","Processes","External Entities","Data Flows"],a:0},{q:"_______ evaluates practicality of project plan to judge if able to move forward.",o:["Feasibility Study","Risk Analysis","Cost Benefit Analysis","SWOT Analysis"],a:0},{q:"_______ couples iterative prototyping with systematic waterfall aspects.",o:["Spiral Model","Agile Model","RAD Model","Incremental Model"],a:0}],
+[{q:"A _______ system interacts with environment exchanging information or resources.",o:["Open","Closed","Hybrid","Static"],a:0},{q:"_______ phase assesses if project is financially viable and operationally feasible.",o:["Feasibility Analysis","System Design","System Implementation","System Testing"],a:0},{q:"_______ diagram used in Structured Analysis to represent data flow.",o:["Data Flow","Entity Relationship","Use Case","Class"],a:0},{q:"In Waterfall Model, difficult to return to previous stage once it is _______.",o:["Completed","Started","Planned","Designed"],a:0},{q:"_______ testing verifies individual units of code work as intended.",o:["Unit","Integration","System","Acceptance"],a:0},{q:"During design phase, _______ model static structure and class relationships.",o:["Class Diagrams","Use Case Diagrams","Sequence Diagrams","Activity Diagrams"],a:0},{q:"_______ methodology emphasizes flexibility and incremental development.",o:["Agile","Waterfall","Spiral","V-Model"],a:0},{q:"_______ Model suitable for high-risk projects with risk analysis at each iteration.",o:["Spiral","Waterfall","Agile","RAD"],a:0},{q:"_______ diagrams describe dynamic behavior and sequence of messages.",o:["Sequence","Class","Use Case","Component"],a:0},{q:"System _______ involves updating and modifying system after deployment.",o:["Maintenance","Development","Design","Analysis"],a:0}],
+[{q:"Context diagram is also known as _______.",o:["Level 0 DFD","Level 1 DFD","Level 2 DFD","Context Level"],a:0},{q:"_______ helps designer communicate quickly how system will look.",o:["System Prototyping","System Analysis","System Design","System Testing"],a:0},{q:"System design is made up of Data Design and _______ design.",o:["System Flow","User Interface","Database","Network"],a:0},{q:"_______ Diagram in UML describes user and system interaction.",o:["Use Case","Class","Sequence","Activity"],a:0},{q:"ERD stands for _______.",o:["Entity Relationship Diagram","Entity Resource Diagram","Element Relationship Diagram","Element Resource Diagram"],a:0},{q:"_______ model incorporates element of risk analysis.",o:["Spiral Model","Waterfall Model","Agile Model","V-Model"],a:0},{q:"Defining problem and determining objectives part of _______ phase.",o:["System Analysis","System Design","System Implementation","System Testing"],a:0},{q:"Changes made periodically after implementation called _______.",o:["System Maintenance","System Development","System Design","System Analysis"],a:0},{q:"In DFD, processes with inputs but no output called _______.",o:["Black Holes","Miracles","Gray Holes","Wonders"],a:0},{q:"Slice testing falls under category of _______.",o:["Structural Testing/White Box Testing","Functional Testing","Performance Testing","Security Testing"],a:0}],
+[{q:"SRS is also known as specification of _______.",o:["Design Document","Analysis Document","Test Document","User Document"],a:0},{q:"_______ facilitates quality improvements within business.",o:["Total Quality Management","Software Quality Assurance","Quality Control","Quality Planning"],a:0},{q:"_______ aims to transform nature of work significantly enhancing performance.",o:["Business Process Reengineering","Business Process Improvement","Business Process Automation","Business Process Optimization"],a:0},{q:"In UML _______ Diagram, state represents stage in life cycle.",o:["State Chart","Class","Sequence","Activity"],a:0},{q:"Mutation testing is _______ testing technique.",o:["White Box Testing","Black Box Testing","Grey Box Testing","Performance Testing"],a:0},{q:"Facilitate collaborative workshops in RAD is _______.",o:["JAD","CASE","DFD","ERD"],a:0},{q:"In _______ system interaction cannot be defined with certainty.",o:["Probabilistic","Deterministic","Static","Dynamic"],a:0},{q:"_______ document encompasses existing system, proposed system, flow charts.",o:["Design Specification Report","System Analysis Report","Feasibility Report","Test Report"],a:0},{q:"By employing _______ approach, new system tested in one part first.",o:["Pilot","Parallel","Direct","Phased"],a:0},{q:"Tests beyond standard operational capacity known as _______.",o:["Stress Testing","Load Testing","Volume Testing","Soak Testing"],a:0}],
+[{q:"During system design, creation of representations done through _______.",o:["Modelling","Coding","Testing","Analysis"],a:0},{q:"Primary goal of system testing is to ensure system meets specified _______.",o:["Requirements","Design","Code","Architecture"],a:0},{q:"Process of gathering and documenting information about problem domain is _______.",o:["Requirements Gathering","System Design","System Analysis","System Testing"],a:0},{q:"Feasibility analysis typically conducted during _______ phase.",o:["Planning","Analysis","Design","Implementation"],a:0},{q:"Prototyping involves creating _______ version to gather feedback.",o:["Preliminary","Final","Complete","Production"],a:0},{q:"DFD helps in understanding _______ of a system.",o:["Functionality","Structure","Architecture","Database"],a:0},{q:"During system maintenance, focus is on fixing _______.",o:["Bugs","Features","Requirements","Design"],a:0},{q:"_______ model is linear and sequential approach.",o:["Waterfall","Spiral","Agile","RAD"],a:0},{q:"_______ represents flow of messages and termed event diagram.",o:["Sequence Diagram","Class Diagram","Use Case Diagram","Activity Diagram"],a:0},{q:"_______ is risk-driven software development process model.",o:["Spiral Model","Waterfall Model","Agile Model","V-Model"],a:0}],
+[{q:"_______ provides functionality on remote server with client access via browser.",o:["SaaS","PaaS","IaaS","DaaS"],a:0},{q:"_______ of relationship is 0 if relationship is optional.",o:["Modality","Cardinality","Multiplicity","Degree"],a:0},{q:"_______ represent relationship sets in ER diagram.",o:["Diamonds","Rectangles","Ovals","Lines"],a:0},{q:"_______ enables modeling information domain and functional domain simultaneously.",o:["Data Flow Diagrams","Entity Relationship Diagrams","Use Case Diagrams","Class Diagrams"],a:0},{q:"Run chart monitors _______ over time for process or system.",o:["Behaviour of a Variable","Performance","Quality","Efficiency"],a:0},{q:"In DFD, _______ represent processes transforming inflows to outflows.",o:["Circles","Rectangles","Diamonds","Arrows"],a:0},{q:"Descriptive property possessed by each entity set is _______.",o:["Attribute","Relationship","Entity","Key"],a:0},{q:"Algorithmic and Object-Oriented are ways for modeling _______.",o:["Software","Hardware","Network","Database"],a:0},{q:"OO program structured as community of interacting agents called _______.",o:["Objects","Classes","Methods","Attributes"],a:0},{q:"Explanatory parts of UML model known as _______.",o:["Annotational Things","Structural Things","Behavioral Things","Grouping Things"],a:0}],
+[{q:"Context diagram is also known as _______.",o:["DFD-0","DFD-1","DFD-2","Context Level"],a:0},{q:"_______ is measure of degree of interdependence between modules.",o:["Coupling","Cohesion","Complexity","Size"],a:0},{q:"SRS is also known as specification of _______.",o:["Analysis","Design","Testing","Implementation"],a:0},{q:"Mechanism where methods vary in arguments assigned same name is _______.",o:["Overloading","Overriding","Encapsulation","Inheritance"],a:0},{q:"First step in SDLC is _______.",o:["Software Development","Requirements Gathering","Feasibility Study","System Analysis"],a:0},{q:"_______ is finding and correcting errors in program code.",o:["Debugging","Testing","Validation","Verification"],a:0},{q:"Data dictionary describes every data element and _______.",o:["Data Structures","Data Types","Data Values","Data Sources"],a:0},{q:"Changes made periodically after implementation called _______.",o:["System Maintenance","System Development","System Design","System Analysis"],a:0},{q:"_______ is set of interacting components operating within boundary.",o:["System","Module","Component","Subsystem"],a:0},{q:"_______ measures output against standard and corrects difference.",o:["Testing","Validation","Verification","Quality Control"],a:0}],
+[{q:"For secure EDI transmission on internet _______ is used.",o:["S/MIME","SSL","TLS","HTTPS"],a:0},{q:"Logical correctness of specification checked systematically using _______.",o:["Decision Tables","Decision Trees","Flowcharts","Pseudocode"],a:0},{q:"_______ preferred when Sequencing of testing conditions is important.",o:["Decision Trees","Decision Tables","Flowcharts","Pseudocode"],a:0},{q:"A _______ is usually developed when DFD is developed.",o:["Data Dictionary","Entity Relationship Diagram","Use Case Diagram","Class Diagram"],a:0},{q:"Modulus-11 check digit for code 45672 is _______.",o:["0","1","2","3"],a:0},{q:"_____ used as first step in developing detailed DFD.",o:["Context Diagram","Level 1 DFD","Level 2 DFD","Level 3 DFD"],a:0},{q:"Feasibility study carried out by _______ in consultation with managers.",o:["System Analyst","Programmer","Tester","Manager"],a:0},{q:"Volume of tactical information is _______.",o:["Summarized","Detailed","Raw","Processed"],a:0},{q:"Operational information is _______.",o:["Detailed","Summarized","Aggregated","Condensed"],a:0},{q:"Decision support systems used by _______.",o:["Top Level Managers","Middle Level Managers","Lower Level Managers","All Levels"],a:0}]
+],
+tf:[
+[{q:"Data dictionary is used for spelling checks in Word Processor.",a:false},{q:"White-box testing can be started after installation.",a:false},{q:"Database Administrator analyzes database for application.",a:true},{q:"Detailed study of existing system referred to as System Analysis.",a:true},{q:"Beta testing refers to system testing by test team within developing Organization.",a:false},{q:"MIS stands for Management Information Security.",a:false},{q:"Basic tool of structure design is ER diagram.",a:false},{q:"Hiding internal details and representing major functionalities is Abstraction.",a:true},{q:"Sandwiched Testing is one type of Integration Testing.",a:true},{q:"Physical connections between OO design elements represent coupling.",a:true}],
+[{q:"Data dictionary is used for spelling checks in Word Processor.",a:false},{q:"In development phase, programmers create or purchase software.",a:true},{q:"Database Administrator designs database for application.",a:false},{q:"CMM is project management practice with different levels.",a:false},{q:"Coupling is extent to which subsystems depend on each other.",a:true},{q:"MIS stands for Management Information Security.",a:false},{q:"PERT diagram shows task ordering and activity timing.",a:true},{q:"Firewall prevents spread of fire in network.",a:false},{q:"DFD represents functional view of application domain.",a:true},{q:"CASE tools help visualize structured analysis and design.",a:true}],
+[{q:"UML stands for Unified Machine Language.",a:false},{q:"Use case is diagram to elaborate classes and objects.",a:false},{q:"Design specification report is final output of System Analysis.",a:false},{q:"Grid chart shows relationship between input and output documents.",a:true},{q:"Decision table shows rules applying to decision when conditions exist.",a:true},{q:"Class diagram is static view of system.",a:true},{q:"External Entities is source of input data only.",a:false},{q:"Oldest paradigm for software engineering is waterfall model.",a:true},{q:"Actual work to accomplish objective termed as task set.",a:true},{q:"In incremental model, high-end functions designed in modeling framework.",a:false}],
+[{q:"Policy is set of rules governing some process in business.",a:true},{q:"Systems Analyst documents business process, products & services.",a:true},{q:"Objective of economic feasibility is: Is solution technically practical?",a:false},{q:"Circle in DFD represents external entity.",a:false},{q:"Decision tree uses branching to demonstrate all possible outcomes.",a:true},{q:"EDI is computer-to-computer exchange of business documents in standard format.",a:true},{q:"Audit files are special records of updates to other files.",a:true},{q:"Cardinality defines only minimum number of occurrences.",a:false},{q:"Data Dictionary is collection of names, definitions, attributes about data elements.",a:true},{q:"Synchronization is balancing DFDs at different levels to preserve consistency.",a:true}],
+[{q:"System is set of interrelated components working toward common goal.",a:true},{q:"Spiral Model emphasizes risk analysis in each phase.",a:true},{q:"Feasibility Analysis only assesses technical feasibility.",a:false},{q:"Structured Analysis breaks system into smaller manageable parts.",a:true},{q:"UML Class Diagrams primarily model dynamic behavior.",a:false},{q:"Integration Testing performed after Unit Testing.",a:true},{q:"System Implementation includes coding, installation, and training.",a:true},{q:"In Waterfall Model, easy to go back to previous stage.",a:false},{q:"Prototyping develops preliminary version to refine requirements.",a:true},{q:"Agile best suited for projects with well-defined scope and limited user involvement.",a:false}],
+[{q:"In development phase, programmers create or purchase software.",a:true},{q:"Actual programming done during development and documentation step.",a:true},{q:"Cyclomatic number is useful in software testing.",a:true},{q:"SRS should be unambiguous.",a:true},{q:"Decision table is tabular method for describing decision logic.",a:true},{q:"Linked list is example of hierarchical data structure.",a:false},{q:"Integration test tests module comprising few programs.",a:true},{q:"Program specifications prepared after system accepted and implemented.",a:false},{q:"Modular coupling refers to relationship among elements within module.",a:false},{q:"First four phases: planning, analysis, design, prototyping.",a:false}],
+[{q:"Goal of QA is to determine which engineers produce most defects.",a:false},{q:"If program has not met user requirements, it is failure.",a:true},{q:"Software metrics driven by business or technical goals.",a:true},{q:"Tools supporting different SDLC stages called CAM Tools.",a:false},{q:"Risk Exposure RE = P + L.",a:false},{q:"Partitioning results in elaboration of data, function, or behavior.",a:true},{q:"All activities on critical path have slack time equal to 1.",a:false},{q:"If every requirement can be checked cost-effectively, SRS is verifiable.",a:true},{q:"Coupling and Cohesion represented using Structure chart.",a:true},{q:"For function of two variables, BVA yields 4n+1 test cases.",a:false}],
+[{q:"Implementation phase involves coding, testing, and debugging.",a:true},{q:"In waterfall model, each phase must be completed before next.",a:true},{q:"UML is primarily a programming language.",a:false},{q:"Class diagrams represent static structure including classes and attributes.",a:true},{q:"Regression testing ensures new changes don't negatively impact existing functionality.",a:true},{q:"Stress testing involves testing under normal and expected workloads.",a:false},{q:"Maintenance phase continues as long as system is in use.",a:true},{q:"In structured design, system broken into smaller manageable modules.",a:true},{q:"Weak entity can be uniquely identified by its own attributes.",a:false},{q:"Dynamic modelling focuses on systems changing over time.",a:true}],
+[{q:"Ternary relationship contains two entities and one association.",a:false},{q:"Business Risk affects Organization developing or Procuring software.",a:true},{q:"Types of quality tools are Problem Identification but not Analysis Tools.",a:false},{q:"Statement testing, decision testing, condition coverage use white box technique.",a:true},{q:"Entity set with primary key called weak entity set.",a:false},{q:"Black box testing is only functional testing.",a:false},{q:"Two types of incremental testing: top down and bottom up.",a:true},{q:"Every weak entity set must be associated with identifying entity.",a:true},{q:"Product Risk does not affect quality or performance of software.",a:false},{q:"Minimum cardinality is minimum number of entity instances in relationship.",a:true}],
+[{q:"Attribute defines specific tasks that object can perform.",a:false},{q:"Feasibility study carried out by users of proposed system.",a:false},{q:"Cyclomatic number is useful in software testing.",a:true},{q:"MIS stands for Management Information Security.",a:false},{q:"Program Flow charts are essential tools for data collection.",a:false},{q:"Systems where central computer does processing are centralized systems.",a:true},{q:"In Probabilistic system, interaction cannot be defined with certainty.",a:true},{q:"Analysis Phase is time consuming yet crucial.",a:true},{q:"Understanding problem and detailing requirements done during development phase.",a:false},{q:"Black Box testing name is due to black color of system.",a:false}],
+[{q:"Objective of decision trees is to specify sequence of conditions and actions.",a:true},{q:"Role of system analyst similar to contractor constructing building.",a:true},{q:"Technical feasibility means persons have technical ability to implement.",a:true},{q:"Rectangle in DFD represents external entity.",a:true},{q:"Decision trees superior to decision tables when sequence not important.",a:false},{q:"EDI standards not required for B2B commerce.",a:false},{q:"Audit trail established to localize source of error.",a:true},{q:"Relation cardinality means number of items in entity.",a:false},{q:"Data dictionary has information about only numeric data elements.",a:false},{q:"EDI over internet uses HTTP to send business forms.",a:true}]
+],
+match:[
+[{l:"GUI part of software system",r:"Prototyping Model"},{l:"Most fundamental parameter for estimations",r:"Size"},{l:"Measure of coding activity alone",r:"LOC"},{l:"Subclass inherits from more than one base class",r:"Multiple Inheritance"},{l:"Objective of coding phase",r:"High Level Language"},{l:"Terms error, fault, defect synonyms in",r:"Program Testing"},{l:"Basis path testing is",r:"White Box Testing Method"},{l:"User interface design involves",r:"Performance Specification"},{l:"Decision trees uses",r:"Pictorial Depiction of Alternate Conditions"},{l:"Process at most detailed level of DFD",r:"Functional Primitives"}],
+[{l:"Password",r:"Access Control"},{l:"Inheritance",r:"Is a Relation"},{l:"Interviews",r:"Analysis"},{l:"Data Flow",r:"Arrow"},{l:"Decision Table",r:"Table showing decision rules"},{l:"Prototyping",r:"Building modifiable model before actual system"},{l:"Integration Testing",r:"Testing interfaces between related modules"},{l:"GUI",r:"Facilitating Use of Application Software"},{l:"RAD",r:"Products developed faster and higher quality"},{l:"Aggregation",r:"Part of Relationship"}],
+[{l:"Physical Design",r:"Defines Design Specification to be Coded"},{l:"Interview",r:"Data Gathering Technique"},{l:"Input Design",r:"Identification and Design of Interfaces to Enter Data"},{l:"Installation Procedure",r:"Documentation"},{l:"Report",r:"Type of Output"},{l:"Design Patterns",r:"Generic Solutions to Recurring Problems"},{l:"Polymorphism",r:"One Name, Many Forms"},{l:"Help File for System Operations",r:"User Manual"},{l:"CASE Tool",r:"Code Generators"},{l:"Beta Testing",r:"User Site"}],
+[{l:"Facilitates study of business problems",r:"Systems Analyst"},{l:"Capture and process data about transactions",r:"Transaction Processing Systems"},{l:"Logical process to build information systems",r:"System Development Life Cycle"},{l:"Facilitated group meetings with technicians and users",r:"Joint Application Development"},{l:"Standardized language of integrated diagrams",r:"UML"},{l:"Systematic technique for architecture while testing",r:"Integration Testing"},{l:"Modifying and updating software after delivery",r:"Software Maintenance"},{l:"Finding and fixing errors in software",r:"Bug Fixing"},{l:"No way to go back",r:"Waterfall Model"},{l:"Improving design and architecture",r:"Re-engineering"}],
+[{l:"Open System",r:"Environment Interaction"},{l:"Spiral Model",r:"Risk Assessment in Iterative Phases"},{l:"Economic Feasibility",r:"Checks if Project Can Be Funded"},{l:"Data Flow Diagram",r:"Data Movement in the System"},{l:"Waterfall Model",r:"Linear Sequential Stages"},{l:"Use Case Diagram",r:"Identifies Actors and Interactions"},{l:"Class Diagram",r:"Static Structure Representation"},{l:"Unit Testing",r:"Single Module Functionality Testing"},{l:"Integration Testing",r:"Incremental, Collaborative Approach"},{l:"Object-Oriented Design",r:"Coding and Deployment"}],
+[{l:"Feasibility Study",r:"Feasibility Study Phase"},{l:"System Process",r:"A Circle in a DFD"},{l:"Data Dictionary",r:"Repository of Data Elements in System"},{l:"Working Model of System",r:"Prototype"},{l:"Tester has no knowledge of internals",r:"Black Box Testing"},{l:"In ER modeling, entities depicted using",r:"Rectangles"},{l:"Important Security Feature",r:"Encryption"},{l:"Diagram depicting flow of data",r:"DFD"},{l:"Common method for checking transposition errors",r:"Check Digit"},{l:"Lowest layer of OSI reference model",r:"Physical Layer"}],
+[{l:"Data Dictionary Systems",r:"DDS"},{l:"Models created during requirements analysis",r:"Functional and Behavioral"},{l:"Cleaning and Pre-processing Data",r:"Feature Selection"},{l:"Deployment Diagram",r:"Static View"},{l:"CMM Maturity Level 3",r:"Defined Level"},{l:"Mutation Testing",r:"White Box Testing"},{l:"Functional requirements from user's perspective",r:"UML Use Case Diagram"},{l:"Structured Charts",r:"Components and Their Relationships"},{l:"E-R Model",r:"Design"},{l:"Focuses on Variables",r:"Black Box Testing"}],
+[{l:"Defines scope, goals, and objectives",r:"Planning"},{l:"Visual representation of flow of data",r:"Data Flow Diagram (DFD)"},{l:"Testing to ensure system meets user expectations",r:"User Acceptance Testing (UAT)"},{l:"Gathering and documenting information about problem domain",r:"Requirement Elicitation"},{l:"Interactions between actors and system",r:"Use Case Diagram"},{l:"Studying current system to identify goals",r:"System Analysis"},{l:"Nature of associations between entities",r:"Relationship"},{l:"System design created based on requirements",r:"Design Phase"},{l:"Testing without knowledge of internal code",r:"Black Box Testing"},{l:"Linear and sequential development model",r:"Waterfall Model"}],
+[{l:"UML",r:"Unified Modeling Language"},{l:"Process View",r:"Modeling Systems Processes and Threads"},{l:"Handles invocation of remote methods in Java",r:"RMI Framework"},{l:"Boundary Value Analysis",r:"Black Box Testing"},{l:"Specification of communication",r:"UML Messages"},{l:"First phase in systems development",r:"Planning"},{l:"Cyclomatic Complexity",r:"White Box Testing"},{l:"Identify System Goals",r:"System Analysis"},{l:"Capturing Vocabulary",r:"Use Cases"},{l:"Visualizing a System",r:"Models"}],
+[{l:"Maintenance",r:"Performance Tuning"},{l:"Black Box Testing applied to",r:"Requirements Specification"},{l:"Data Dictionary",r:"Repository of Data Elements in System"},{l:"Condition",r:"Decision Table"},{l:"Planning Tool",r:"Gantt Chart"},{l:"In ER modeling, entities depicted using",r:"Rectangles"},{l:"Working Model of System",r:"Prototype"},{l:"Diagram depicting flow of data",r:"DFD"},{l:"CASE Tools",r:"Automate SDLC Activities"},{l:"Cost Estimation Model",r:"COCOMO"}],
+[{l:"Web Page",r:"Uniform Resource Locator(URL)"},{l:"Meta Data",r:"Data About Data"},{l:"Data Mining",r:"Large Data"},{l:"Context Diagram",r:"DFD"},{l:"Statutory",r:"Government"},{l:"Performance Appraisal of Machines",r:"Operational"},{l:"Preventive Maintenance Schedules",r:"Tactical"},{l:"List of Items Rejected from Vendor",r:"Strategic"},{l:"Digital Signature",r:"Cryptography"},{l:"Information Security",r:"E-Commerce"}]
+]
+};
+
+var currentPage='home',currentQuiz=null,userAnswers={},matches={},matchSelections={left:null,right:null};
+
+function showPage(page){
+var pages=document.querySelectorAll('.section-page');
+for(var i=0;i<pages.length;i++){pages[i].classList.remove('active')}
+document.getElementById(page+'-page').classList.add('active');
+var links=document.querySelectorAll('.nav-link');
+for(var i=0;i<links.length;i++){links[i].classList.remove('active')}
+var activeLink=document.querySelector('[data-nav="'+page+'"]');
+if(activeLink)activeLink.classList.add('active');
+currentPage=page;
+if(page==='mcq')renderSections('mcq');
+else if(page==='fill')renderSections('fill');
+else if(page==='tf')renderSections('tf');
+else if(page==='match')renderSections('match');
+else if(page==='random')document.getElementById('random-quiz').innerHTML='';
+window.scrollTo(0,0);
+}
+
+function toggleMobileMenu(){
+var m=document.getElementById('mobileMenu');
+if(m.classList.contains('active'))m.classList.remove('active');
+else m.classList.add('active');
+}
+
+function scrollToTop(){window.scrollTo(0,0)}
+function scrollToBottom(){window.scrollTo(0,document.body.scrollHeight)}
+
+function goBack(){
+if(currentQuiz){
+document.getElementById(currentQuiz+'-quiz').style.display='none';
+document.getElementById(currentQuiz+'-sections').style.display='';
+currentQuiz=null;userAnswers={};
+window.scrollTo(0,0);
+}else showPage('home');
+}
+
+function renderSections(type){
+var container=document.getElementById(type+'-sections');
+container.innerHTML='';
+var icons={mcq:'📝',fill:'✏️',tf:'✅',match:'🔗'};
+var colors={mcq:'btn-teal',fill:'btn-orange',tf:'btn-green',match:'btn-purple'};
+var bgColors={mcq:'#00897b',fill:'#f57c00',tf:'#388e3c',match:'#7b1fa2'};
+var sections=questionBank[type];
+for(var s=0;s<sections.length;s++){
+var div=document.createElement('div');
+div.className='section-card';
+var sectionNum=s+1;
+div.innerHTML='<div class="section-icon" style="background:'+bgColors[type]+'">'+icons[type]+'</div><div class="section-info"><h3>Section '+sectionNum+'</h3><p>'+sections[s].length+' Questions</p></div><button class="section-btn '+colors[type]+'">Start Test</button>';
+(function(sectionIdx){
+div.addEventListener('click',function(e){
+e.preventDefault();
+startQuiz(type,sectionIdx);
+});
+})(s);
+container.appendChild(div);
+}
+}
+
+function startQuiz(type,idx){
+currentQuiz=type;userAnswers={};matches={};matchSelections={left:null,right:null};
+document.getElementById(type+'-sections').style.display='none';
+var quizDiv=document.getElementById(type+'-quiz');
+quizDiv.style.display='block';quizDiv.innerHTML='';
+if(type==='mcq')renderMCQ(idx,quizDiv);
+else if(type==='fill')renderFill(idx,quizDiv);
+else if(type==='tf')renderTF(idx,quizDiv);
+else if(type==='match')renderMatch(idx,quizDiv);
+window.scrollTo(0,0);
+}
+
+function renderMCQ(idx,container){
+var questions=questionBank.mcq[idx];
+var html='<div class="quiz-header"><span class="quiz-badge badge-teal">Section '+(idx+1)+' - MCQ Test</span></div>';
+for(var i=0;i<questions.length;i++){
+var q=questions[i];
+html+='<div class="question-card" data-qidx="'+i+'"><div class="q-number"><div class="q-num-badge" style="background:#00897b">'+(i+1)+'</div><p class="q-text">'+q.q+'</p></div><div class="options-grid">';
+for(var j=0;j<q.o.length;j++){
+html+='<div class="option-btn" data-optidx="'+j+'"><strong>'+String.fromCharCode(65+j)+'.</strong> '+q.o[j]+'</div>';
+}
+html+='</div></div>';
+}
+html+='<button class="submit-btn btn-teal" id="mcq-submit-btn">✓ Submit Test</button><div id="mcq-result"></div>';
+container.innerHTML=html;
+
+var cards=container.querySelectorAll('.question-card');
+for(var i=0;i<cards.length;i++){
+(function(qNum){
+var opts=cards[qNum].querySelectorAll('.option-btn');
+for(var j=0;j<opts.length;j++){
+(function(optIdx){
+opts[optIdx].addEventListener('click',function(){
+selectMCQ(idx,qNum,optIdx,this);
+});
+})(j);
+}
+})(i);
+}
+document.getElementById('mcq-submit-btn').addEventListener('click',function(){submitMCQ(idx)});
+}
+
+function selectMCQ(qIdx,qNum,optIdx,el){
+var parent=el.parentElement;
+var opts=parent.querySelectorAll('.option-btn');
+for(var i=0;i<opts.length;i++){opts[i].classList.remove('selected')}
+el.classList.add('selected');
+if(!userAnswers[qIdx])userAnswers[qIdx]={};
+userAnswers[qIdx][qNum]=optIdx;
+}
+
+function submitMCQ(idx){
+var questions=questionBank.mcq[idx];
+var correct=0,wrong=0,unattempted=0;
+var resultHtml='<div class="result-card"><h3>📊 Test Results</h3><div class="result-stats"><div class="result-stat"><div class="stat-num" id="correct-count">0</div><div class="stat-label">Correct</div></div><div class="result-stat"><div class="stat-num" id="wrong-count">0</div><div class="stat-label">Wrong</div></div><div class="result-stat"><div class="stat-num" id="score-percent">0%</div><div class="stat-label">Score</div></div></div><div id="answer-review">';
+for(var i=0;i<questions.length;i++){
+var q=questions[i];
+var userAns=userAnswers[idx]?userAnswers[idx][i]:undefined;
+var status,statusClass;
+if(userAns===undefined){status='Unattempted';statusClass='status-unattempted';unattempted++}
+else if(userAns===q.a){status='✓ Correct';statusClass='status-correct';correct++}
+else{status='✗ Wrong';statusClass='status-wrong';wrong++}
+var yourAns=userAns!==undefined?q.o[userAns]:'Not attempted';
+resultHtml+='<div class="review-item"><div style="margin-bottom:8px"><span class="review-q">Q'+(i+1)+'. '+q.q+'</span> <span class="status-badge '+statusClass+'">'+status+'</span></div><div class="review-ans"><strong>Your Answer:</strong> '+yourAns+'</div><div class="review-ans"><strong>Correct Answer:</strong> <span class="review-correct">'+q.o[q.a]+'</span></div></div>';
+}
+resultHtml+='</div></div>';
+document.getElementById('mcq-result').innerHTML=resultHtml;
+document.getElementById('correct-count').textContent=correct;
+document.getElementById('wrong-count').textContent=wrong+unattempted;
+document.getElementById('score-percent').textContent=((correct/questions.length)*100).toFixed(1)+'%';
+var cards=document.querySelectorAll('#mcq-quiz .question-card');
+for(var i=0;i<questions.length;i++){
+var card=cards[i];
+if(!card)continue;
+var opts=card.querySelectorAll('.option-btn');
+for(var j=0;j<opts.length;j++){
+opts[j].style.pointerEvents='none';
+if(j===questions[i].a)opts[j].classList.add('correct');
+else if(userAnswers[idx]&&userAnswers[idx][i]===j)opts[j].classList.add('wrong');
+}
+}
+document.getElementById('mcq-submit-btn').style.display='none';
+window.scrollTo(0,document.getElementById('mcq-result').offsetTop-100);
+}
+
+function renderFill(idx,container){
+var questions=questionBank.fill[idx];
+var html='<div class="quiz-header"><span class="quiz-badge badge-orange">Section '+(idx+1)+' - Fill in the Blank</span></div>';
+for(var i=0;i<questions.length;i++){
+var q=questions[i];
+html+='<div class="question-card" data-qidx="'+i+'"><div class="q-number"><div class="q-num-badge" style="background:#f57c00">'+(i+1)+'</div><p class="q-text">'+q.q+'</p></div>';
+html+='<input type="text" id="fill-'+idx+'-'+i+'" placeholder="Type your answer or select option below..." class="fill-input">';
+html+='<div class="fill-options-container">';
+for(var j=0;j<q.o.length;j++){
+html+='<div class="fill-option-btn" data-optidx="'+j+'"><strong>'+String.fromCharCode(65+j)+'.</strong> '+q.o[j]+'</div>';
+}
+html+='</div></div>';
+}
+html+='<button class="submit-btn btn-orange" id="fill-submit-btn">✓ Submit Test</button><div id="fill-result"></div>';
+container.innerHTML=html;
+
+var cards=container.querySelectorAll('.question-card');
+for(var i=0;i<cards.length;i++){
+(function(qNum){
+var optBtns=cards[qNum].querySelectorAll('.fill-option-btn');
+for(var j=0;j<optBtns.length;j++){
+(function(optIdx){
+optBtns[optIdx].addEventListener('click',function(){
+selectFill(idx,qNum,optIdx,this);
+});
+})(j);
+}
+})(i);
+}
+document.getElementById('fill-submit-btn').addEventListener('click',function(){submitFill(idx)});
+}
+
+function selectFill(qIdx,qNum,optIdx,el){
+var questions=questionBank.fill[qIdx];
+var val=questions[qNum].o[optIdx];
+document.getElementById('fill-'+qIdx+'-'+qNum).value=val;
+var parent=el.parentElement;
+var opts=parent.querySelectorAll('.fill-option-btn');
+for(var i=0;i<opts.length;i++){opts[i].classList.remove('selected')}
+el.classList.add('selected');
+}
+
+function submitFill(idx){
+var questions=questionBank.fill[idx];
+var correct=0,wrong=0;
+var resultHtml='<div class="result-card"><h3>📊 Test Results</h3><div class="result-stats"><div class="result-stat"><div class="stat-num fill-correct">0</div><div class="stat-label">Correct</div></div><div class="result-stat"><div class="stat-num fill-wrong">0</div><div class="stat-label">Wrong</div></div><div class="result-stat"><div class="stat-num fill-score">0%</div><div class="stat-label">Score</div></div></div><div>';
+for(var i=0;i<questions.length;i++){
+var q=questions[i];
+var input=document.getElementById('fill-'+idx+'-'+i);
+var userAns=input.value.trim();
+var correctAns=q.o[q.a];
+var isCorrect=userAns.toLowerCase()===correctAns.toLowerCase();
+if(isCorrect)correct++;else wrong++;
+var display=userAns||'Not answered';
+resultHtml+='<div class="review-item"><div style="margin-bottom:8px"><span class="review-q">Q'+(i+1)+'. '+q.q+'</span> <span class="status-badge '+(isCorrect?'status-correct':'status-wrong')+'">'+(isCorrect?'✓ Correct':'✗ Wrong')+'</span></div><div class="review-ans"><strong>Your Answer:</strong> '+display+'</div><div class="review-ans"><strong>Correct Answer:</strong> <span class="review-correct">'+correctAns+'</span></div></div>';
+input.disabled=true;
+input.style.borderColor=isCorrect?'#388e3c':'#d32f2f';
+input.style.backgroundColor=isCorrect?'#e8f5e9':'#ffebee';
+}
+resultHtml+='</div></div>';
+document.getElementById('fill-result').innerHTML=resultHtml;
+document.querySelector('#fill-result .fill-correct').textContent=correct;
+document.querySelector('#fill-result .fill-wrong').textContent=wrong;
+document.querySelector('#fill-result .fill-score').textContent=((correct/questions.length)*100).toFixed(1)+'%';
+var opts=document.querySelectorAll('#fill-quiz .fill-option-btn');
+for(var i=0;i<opts.length;i++){opts[i].style.pointerEvents='none'}
+document.getElementById('fill-submit-btn').style.display='none';
+window.scrollTo(0,document.getElementById('fill-result').offsetTop-100);
+}
+
+function renderTF(idx,container){
+var questions=questionBank.tf[idx];
+var html='<div class="quiz-header"><span class="quiz-badge badge-green">Section '+(idx+1)+' - True/False</span></div>';
+for(var i=0;i<questions.length;i++){
+var q=questions[i];
+html+='<div class="question-card" data-qidx="'+i+'"><div class="q-number"><div class="q-num-badge" style="background:#388e3c">'+(i+1)+'</div><p class="q-text">'+q.q+'</p></div><div class="tf-grid"><div class="tf-btn tf-true" data-val="true">✓ True</div><div class="tf-btn tf-false" data-val="false">✗ False</div></div></div>';
+}
+html+='<button class="submit-btn btn-green" id="tf-submit-btn">✓ Submit Test</button><div id="tf-result"></div>';
+container.innerHTML=html;
+
+var cards=container.querySelectorAll('.question-card');
+for(var i=0;i<cards.length;i++){
+(function(qNum){
+var trueBtn=cards[qNum].querySelector('.tf-true');
+var falseBtn=cards[qNum].querySelector('.tf-false');
+trueBtn.addEventListener('click',function(){selectTF(idx,qNum,true,this)});
+falseBtn.addEventListener('click',function(){selectTF(idx,qNum,false,this)});
+})(i);
+}
+document.getElementById('tf-submit-btn').addEventListener('click',function(){submitTF(idx)});
+}
+
+function selectTF(qIdx,qNum,val,el){
+var parent=el.parentElement;
+var btns=parent.querySelectorAll('.tf-btn');
+for(var i=0;i<btns.length;i++){btns[i].classList.remove('selected')}
+el.classList.add('selected');
+if(!userAnswers[qIdx])userAnswers[qIdx]={};
+userAnswers[qIdx][qNum]=val;
+}
+
+function submitTF(idx){
+var questions=questionBank.tf[idx];
+var correct=0,wrong=0;
+var resultHtml='<div class="result-card"><h3>📊 Test Results</h3><div class="result-stats"><div class="result-stat"><div class="stat-num tf-correct">0</div><div class="stat-label">Correct</div></div><div class="result-stat"><div class="stat-num tf-wrong">0</div><div class="stat-label">Wrong</div></div><div class="result-stat"><div class="stat-num tf-score">0%</div><div class="stat-label">Score</div></div></div><div>';
+for(var i=0;i<questions.length;i++){
+var q=questions[i];
+var userAns=userAnswers[idx]?userAnswers[idx][i]:undefined;
+var status,statusClass;
+if(userAns===undefined){status='Unattempted';statusClass='status-unattempted';wrong++}
+else if(userAns===q.a){status='✓ Correct';statusClass='status-correct';correct++}
+else{status='✗ Wrong';statusClass='status-wrong';wrong++}
+var yourAns=userAns!==undefined?(userAns?'True':'False'):'Not attempted';
+var correctAns=q.a?'True':'False';
+resultHtml+='<div class="review-item"><div style="margin-bottom:8px"><span class="review-q">Q'+(i+1)+'. '+q.q+'</span> <span class="status-badge '+statusClass+'">'+status+'</span></div><div class="review-ans"><strong>Your Answer:</strong> '+yourAns+'</div><div class="review-ans"><strong>Correct Answer:</strong> <span class="review-correct">'+correctAns+'</span></div></div>';
+}
+resultHtml+='</div></div>';
+document.getElementById('tf-result').innerHTML=resultHtml;
+document.querySelector('#tf-result .tf-correct').textContent=correct;
+document.querySelector('#tf-result .tf-wrong').textContent=wrong;
+document.querySelector('#tf-result .tf-score').textContent=((correct/questions.length)*100).toFixed(1)+'%';
+var cards=document.querySelectorAll('#tf-quiz .question-card');
+for(var i=0;i<questions.length;i++){
+var card=cards[i];
+if(!card)continue;
+var trueBtn=card.querySelector('.tf-true');
+var falseBtn=card.querySelector('.tf-false');
+trueBtn.style.pointerEvents='none';
+falseBtn.style.pointerEvents='none';
+if(questions[i].a===true){trueBtn.classList.add('correct')}
+else{falseBtn.classList.add('correct')}
+if(userAnswers[idx]&&userAnswers[idx][i]!==undefined){
+if(userAnswers[idx][i]!==questions[i].a){
+if(userAnswers[idx][i]===true){trueBtn.classList.add('wrong')}
+else{falseBtn.classList.add('wrong')}
+}
+}
+}
+document.getElementById('tf-submit-btn').style.display='none';
+window.scrollTo(0,document.getElementById('tf-result').offsetTop-100);
+}
+
+/* MATCHING - Android 5.1.1 Compatible Table Layout */
+function renderMatch(idx,container){
+var questions=questionBank.match[idx];
+var shuffled=[];
+for(var i=0;i<questions.length;i++)shuffled.push({r:questions[i].r,origIdx:i});
+for(var i=shuffled.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=shuffled[i];shuffled[i]=shuffled[j];shuffled[j]=t}
+var html='<div class="quiz-header"><span class="quiz-badge badge-purple">Section '+(idx+1)+' - Matching</span></div>';
+html+='<div class="match-container"><table class="match-table"><thead><tr><th>→ Terms</th><th>← Definitions</th></tr></thead><tbody>';
+for(var i=0;i<questions.length;i++){
+html+='<tr>';
+html+='<td><div class="match-item" data-side="left" data-idx="'+i+'">'+questions[i].l+'</div></td>';
+html+='<td><div class="match-item" data-side="right" data-orig="'+shuffled[i].origIdx+'">'+shuffled[i].r+'</div></td>';
+html+='</tr>';
+}
+html+='</tbody></table></div>';
+html+='<button class="submit-btn btn-purple" id="match-submit-btn">✓ Submit Test</button><div id="match-result"></div>';
+container.innerHTML=html;
+
+var leftItems=container.querySelectorAll('.match-item[data-side="left"]');
+var rightItems=container.querySelectorAll('.match-item[data-side="right"]');
+for(var i=0;i<leftItems.length;i++){
+(function(item){
+item.addEventListener('click',function(){
+selectMatchItem('left',parseInt(this.getAttribute('data-idx')),this);
+});
+})(leftItems[i]);
+}
+for(var i=0;i<rightItems.length;i++){
+(function(item){
+item.addEventListener('click',function(){
+selectMatchItem('right',parseInt(this.getAttribute('data-orig')),this);
+});
+})(rightItems[i]);
+}
+document.getElementById('match-submit-btn').addEventListener('click',function(){submitMatch(idx)});
+}
+
+function selectMatchItem(side,idx,el){
+if(el.classList.contains('matched'))return;
+var items=document.querySelectorAll('.match-item[data-side="'+side+'"]');
+for(var i=0;i<items.length;i++){if(!items[i].classList.contains('matched'))items[i].classList.remove('selected')}
+el.classList.add('selected');
+matchSelections[side]={idx:idx,el:el};
+if(matchSelections.left&&matchSelections.right){
+var leftEl=matchSelections.left.el;
+var rightEl=matchSelections.right.el;
+var leftIdx=matchSelections.left.idx;
+var rightIdx=matchSelections.right.idx;
+if(leftIdx===rightIdx){
+leftEl.classList.add('matched');
+rightEl.classList.add('matched');
+leftEl.classList.remove('selected');
+rightEl.classList.remove('selected');
+matches[leftIdx]={left:leftEl,right:rightEl};
+}else{
+leftEl.classList.add('wrong-flash');
+rightEl.classList.add('wrong-flash');
+setTimeout(function(){
+leftEl.classList.remove('wrong-flash','selected');
+rightEl.classList.remove('wrong-flash','selected');
+},500);
+}
+matchSelections={left:null,right:null};
+}
+}
+
+function submitMatch(idx){
+var questions=questionBank.match[idx];
+var correct=0;
+for(var k in matches){if(matches.hasOwnProperty(k))correct++}
+var wrong=questions.length-correct;
+var resultHtml='<div class="result-card"><h3>📊 Test Results</h3><div class="result-stats"><div class="result-stat"><div class="stat-num">'+correct+'</div><div class="stat-label">Matched</div></div><div class="result-stat"><div class="stat-num">'+wrong+'</div><div class="stat-label">Remaining</div></div><div class="result-stat"><div class="stat-num">'+((correct/questions.length)*100).toFixed(1)+'%</div><div class="stat-label">Score</div></div></div><div><h4 style="font-weight:bold;margin-bottom:10px;font-size:16px">Correct Matches:</h4>';
+for(var i=0;i<questions.length;i++){
+resultHtml+='<div class="review-item"><strong>'+questions[i].l+'</strong> → '+questions[i].r+'</div>';
+}
+resultHtml+='</div></div>';
+document.getElementById('match-result').innerHTML=resultHtml;
+var items=document.querySelectorAll('.match-item');
+for(var i=0;i<items.length;i++){items[i].style.pointerEvents='none'}
+document.getElementById('match-submit-btn').style.display='none';
+window.scrollTo(0,document.getElementById('match-result').offsetTop-100);
+}
+
+function startRandomTest(){
+userAnswers={};
+var container=document.getElementById('random-quiz');
+container.innerHTML='';
+var allQs=[];
+for(var s=0;s<questionBank.mcq.length;s++){
+for(var q=0;q<questionBank.mcq[s].length;q++){
+allQs.push({type:'mcq',q:questionBank.mcq[s][q].q,o:questionBank.mcq[s][q].o,a:questionBank.mcq[s][q].a,secIdx:s});
+}
+}
+for(var s=0;s<questionBank.tf.length;s++){
+for(var q=0;q<questionBank.tf[s].length;q++){
+allQs.push({type:'tf',q:questionBank.tf[s][q].q,a:questionBank.tf[s][q].a,secIdx:s});
+}
+}
+for(var i=allQs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=allQs[i];allQs[i]=allQs[j];allQs[j]=t}
+var shuffled=allQs.slice(0,20);
+var html='<div class="quiz-header"><span class="quiz-badge" style="background:#f57c00">Random Mixed Test - 20 Questions</span></div>';
+for(var i=0;i<shuffled.length;i++){
+var q=shuffled[i];
+html+='<div class="question-card" data-qidx="'+i+'" data-type="'+q.type+'"><div class="q-number"><div class="q-num-badge" style="background:#f57c00">'+(i+1)+'</div><div style="-webkit-flex:1;flex:1"><span class="random-badge">'+q.type.toUpperCase()+'</span><p class="q-text" style="margin-top:6px">'+q.q+'</p></div></div>';
+if(q.type==='mcq'){
+html+='<div class="options-grid">';
+for(var j=0;j<q.o.length;j++){
+html+='<div class="option-btn" data-optidx="'+j+'"><strong>'+String.fromCharCode(65+j)+'.</strong> '+q.o[j]+'</div>';
+}
+html+='</div>';
+}else if(q.type==='tf'){
+html+='<div class="tf-grid"><div class="tf-btn tf-true" data-val="true">✓ True</div><div class="tf-btn tf-false" data-val="false">✗ False</div></div>';
+}
+html+='</div>';
+}
+html+='<button class="submit-btn btn-teal" id="random-submit-btn">✓ Submit Test</button><div id="random-result"></div>';
+container.innerHTML=html;
+window._randomQuestions=shuffled;
+
+var cards=container.querySelectorAll('.question-card');
+for(var i=0;i<cards.length;i++){
+(function(qNum){
+var qType=cards[qNum].getAttribute('data-type');
+if(qType==='mcq'){
+var opts=cards[qNum].querySelectorAll('.option-btn');
+for(var j=0;j<opts.length;j++){
+(function(optIdx){
+opts[optIdx].addEventListener('click',function(){
+selectRandom(qNum,optIdx,this);
+});
+})(j);
+}
+}else if(qType==='tf'){
+var trueBtn=cards[qNum].querySelector('.tf-true');
+var falseBtn=cards[qNum].querySelector('.tf-false');
+trueBtn.addEventListener('click',function(){selectRandom(qNum,true,this)});
+falseBtn.addEventListener('click',function(){selectRandom(qNum,false,this)});
+}
+})(i);
+}
+document.getElementById('random-submit-btn').addEventListener('click',function(){submitRandom()});
+}
+
+function selectRandom(qNum,val,el){
+var parent=el.parentElement;
+var btns=parent.querySelectorAll('.option-btn,.tf-btn');
+for(var i=0;i<btns.length;i++){btns[i].classList.remove('selected')}
+el.classList.add('selected');
+userAnswers[qNum]=val;
+}
+
+function submitRandom(){
+var qs=window._randomQuestions;
+var correct=0,wrong=0;
+var resultHtml='<div class="result-card"><h3>🎲 Random Test Results</h3><div class="result-stats"><div class="result-stat"><div class="stat-num" id="r-correct">0</div><div class="stat-label">Correct</div></div><div class="result-stat"><div class="stat-num" id="r-wrong">0</div><div class="stat-label">Wrong</div></div><div class="result-stat"><div class="stat-num" id="r-score">0%</div><div class="stat-label">Score</div></div></div><div>';
+for(var i=0;i<qs.length;i++){
+var q=qs[i];
+var userAns=userAnswers[i];
+var correctAns,userDisplay,isCorrect;
+if(q.type==='mcq'){
+correctAns=q.o[q.a];
+userDisplay=userAns!==undefined?q.o[userAns]:'Not attempted';
+isCorrect=userAns===q.a;
+}else if(q.type==='tf'){
+correctAns=q.a?'True':'False';
+userDisplay=userAns!==undefined?(userAns?'True':'False'):'Not attempted';
+isCorrect=userAns===q.a;
+}
+if(userAns===undefined)wrong++;
+else if(isCorrect)correct++;
+else wrong++;
+resultHtml+='<div class="review-item"><div style="margin-bottom:8px"><span class="random-badge">'+q.type.toUpperCase()+'</span><span class="review-q" style="display:inline">Q'+(i+1)+'. '+q.q+'</span> <span class="status-badge '+(isCorrect?'status-correct':'status-wrong')+'">'+(isCorrect?'✓':'✗')+'</span></div><div class="review-ans"><strong>Your Answer:</strong> '+userDisplay+'</div><div class="review-ans"><strong>Correct Answer:</strong> <span class="review-correct">'+correctAns+'</span></div></div>';
+}
+resultHtml+='</div></div>';
+document.getElementById('random-result').innerHTML=resultHtml;
+document.getElementById('r-correct').textContent=correct;
+document.getElementById('r-wrong').textContent=wrong;
+document.getElementById('r-score').textContent=((correct/qs.length)*100).toFixed(1)+'%';
+document.getElementById('random-submit-btn').style.display='none';
+window.scrollTo(0,document.getElementById('random-result').offsetTop-100);
+}
+
+document.addEventListener('DOMContentLoaded',function(){showPage('home')});
+</script>
+</body>
+</html>
